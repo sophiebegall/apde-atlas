@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Applied PDEs Part II (Laplace/Poisson and the wave equation) as a rabbit hole, a method arena of real exam questions, and a map of every past Part II subquestion.">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>aPDE Atlas · Part II</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rabbit-hole.css">
+  <link rel="stylesheet" href="battle-arena.css">
+  <link rel="stylesheet" href="exam-map.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="hole-data.js"></script>
+  <script defer src="proof-data.js"></script>
+  <script defer src="battle-data.js"></script>
+  <script defer src="exam-data.js"></script>
+  <script defer src="rabbit-hole.js"></script>
+  <script defer src="battle-arena.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#rabbit-hole-view">Skip to the study area</a>
+  <header class="topbar">
+    <a href="./" class="brand" aria-label="aPDE Atlas home"><span class="brand-icon">∆</span><strong>aPDE <span>Atlas</span></strong></a>
+    <div class="course-label">APPLIED PDEs · PART II <span>/</span> <b>LAPLACE &amp; WAVE</b></div>
+    <div class="layout-switch" role="group" aria-label="Choose view">
+      <button id="hole-tab" class="active" aria-pressed="true" title="Explore: start broad and dive deeper and deeper">Rabbit hole</button>
+      <button id="arena-tab" aria-pressed="false" title="One real exam subquestion at a time: choose the first move">Method Arena</button>
+      <button id="map-tab" aria-pressed="false" title="Every Part II subquestion from the four papers, with points">Exam map</button>
+    </div>
+    <button class="quiet" id="about">About &amp; sources <span aria-hidden="true">↗</span></button>
+  </header>
+  <section id="rabbit-hole-view" class="standalone-view rabbit-hole" aria-label="Rabbit hole: explore Part II from broad to deep" tabindex="-1"></section>
+  <section id="battle-arena-view" aria-label="Method Arena" hidden></section>
+  <section id="exam-map-view" class="standalone-view" aria-label="Exam map: every Part II subquestion" hidden></section>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="source-dialog"><div class="dialog-head"><span class="eyebrow">ABOUT &amp; SOURCES</span><button id="close-dialog" class="icon-button" aria-label="Close">×</button></div><div id="source-content"></div></dialog>
+  <noscript><p class="no-js">Enable JavaScript to use the atlas.</p></noscript>
+</body>
+</html>
