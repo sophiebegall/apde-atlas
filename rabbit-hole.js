@@ -170,6 +170,7 @@
           <p class="rh-hook">${esc(n.hook)}</p>
           ${fc.length ? `<div class="rh-tests">${fc.map(c => `<button class="rh-test" data-card="${esc(c.id)}" title="${esc(c.title)}">🃏 Test yourself · <b>${esc(c.id)}</b>${c.proof ? ' <span>with proof</span>' : ''} →</button>`).join('')}</div>` : ''}
           <div class="rh-intuition">${n.intuition || ''}</div>
+          ${n.video ? `<a class="rh-video" href="${esc(n.video.url)}" target="_blank" rel="noopener noreferrer"><span class="rh-video-play" aria-hidden="true">▶</span><span class="rh-video-text"><strong>${esc(n.video.title)}</strong><small>${esc(n.video.by)}</small><span class="rh-video-note">${n.video.note}</span></span></a>` : ''}
           ${part('Precise statement', n.precise, !n.intuition)}
           ${part('Example', n.example)}
           ${PROOFS[at] ? `<section class="rh-proof" aria-label="Proof">${proofBlock(at)}</section>` : part('Proof sketch', n.proofSketch ? n.proofSketch + '<p class="proof-note">AI-written study sketch, not a full proof.</p>' : '')}

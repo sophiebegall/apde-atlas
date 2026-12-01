@@ -26,3 +26,12 @@
 
 /* Keep the view switcher reachable while scrolling a long room or the map. */
 .topbar{position:sticky;top:0;z-index:9}
+
+/* Watch-this links inside a room */
+.rh-video{display:flex;gap:12px;align-items:flex-start;margin:4px 0 18px;padding:13px 15px;border:1px solid #dde5d7;border-left:3px solid #c0493c;border-radius:11px;background:#fdfbf8;text-decoration:none;color:inherit}
+.rh-video:hover{background:#fbf6f1;border-left-color:#a83a2e}
+.rh-video-play{color:#c0493c;font-size:13px;line-height:1.5;flex-shrink:0}
+.rh-video-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rh-video-text strong{font-size:12.5px;font-weight:600;line-height:1.4}
+.rh-video-text small{font-size:10px;color:var(--muted);letter-spacing:.3px}
+.rh-video-note{font-size:11.5px;line-height:1.7;color:#5b6b58;margin-top:5px}

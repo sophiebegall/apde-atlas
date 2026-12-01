@@ -25,10 +25,35 @@ block `localStorage` on `file://`, and that is where your progress is kept.)
 - **Exam map** — every Part II subquestion from the four papers with its printed points, the method
   it tests, a link to the matching room, and two marks: *Method ✓* and *Solved ✓* (closed-notes).
 
+## Publishing to GitHub Pages
+
+Same setup as `ct-atlas` (own repo, Pages from `main`, served at
+`https://sophiebegall.github.io/<repo>/`). Claude could not do this from inside its sandbox:
+writing `.git/config` in the project folder is blocked, and the push to a new public repo needs
+your go-ahead. Run these in your own terminal, from this folder:
+
+```bash
+git init -b main && git add -A && git commit -m "aPDE Atlas: Part II"
+```
+
+```bash
+gh repo create sophiebegall/apde-atlas --public --source=. --remote=origin --push
+```
+
+```bash
+gh api -X POST repos/sophiebegall/apde-atlas/pages -f "source[branch]=main" -f "source[path]=/"
+```
+
+Then it is live at https://sophiebegall.github.io/apde-atlas/ (first build takes a minute).
+Later updates: `git add -A && git commit -m "..." && git push`.
+
+Note: the repo is public, like ct-atlas. It contains the statements of the past Part II papers and
+material from the lecture notes. A private repo needs GitHub Pro for Pages.
+
 ## Files
 | File | What it holds |
 |---|---|
-| `data.js` | the 38 cards: narrative first, precise statement folded underneath |
+| `data.js` | the 38 cards: narrative first, precise statement folded underneath, plus `video:` links on six of them (all checked against YouTube's oembed API — titles and channels are real) |
 | `hole-data.js` | the tree: parent, hook per room, plus in-text link terms |
 | `proof-data.js` | the layered derivations; each has an `exam:` field naming where it was asked |
 | `battle-data.js` | Method Arena encounters |
