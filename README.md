@@ -25,30 +25,22 @@ block `localStorage` on `file://`, and that is where your progress is kept.)
 - **Exam map** — every Part II subquestion from the four papers with its printed points, the method
   it tests, a link to the matching room, and two marks: *Method ✓* and *Solved ✓* (closed-notes).
 
-## Publishing to GitHub Pages
+## Live site
 
-Same setup as `ct-atlas` (own repo, Pages from `main`, served at
-`https://sophiebegall.github.io/<repo>/`). Claude could not do this from inside its sandbox:
-writing `.git/config` in the project folder is blocked, and the push to a new public repo needs
-your go-ahead. Run these in your own terminal, from this folder:
+**https://sophiebegall.github.io/apde-atlas/** — served from `main` of
+`github.com/sophiebegall/apde-atlas`, same setup as ct-atlas. Works offline-ish once loaded;
+progress (rooms discovered, derivation steps, exam-map marks) is per-browser `localStorage`, so the
+hosted copy and a local copy keep separate progress.
 
-```bash
-git init -b main && git add -A && git commit -m "aPDE Atlas: Part II"
-```
-
-```bash
-gh repo create sophiebegall/apde-atlas --public --source=. --remote=origin --push
-```
+To update it: edit here, then commit and push. One caveat — Claude's sandbox refuses to write
+`.git/config` inside this folder, so the repo it pushed from lives in a temporary directory that
+gets cleaned up. To get a permanent local repo, run once in your own terminal from this folder:
 
 ```bash
-gh api -X POST repos/sophiebegall/apde-atlas/pages -f "source[branch]=main" -f "source[path]=/"
+git init -b main && git remote add origin https://github.com/sophiebegall/apde-atlas.git && git fetch origin && git reset --soft origin/main
 ```
 
-Then it is live at https://sophiebegall.github.io/apde-atlas/ (first build takes a minute).
-Later updates: `git add -A && git commit -m "..." && git push`.
-
-Note: the repo is public, like ct-atlas. It contains the statements of the past Part II papers and
-material from the lecture notes. A private repo needs GitHub Pro for Pages.
+After that, the usual `git add -A && git commit -m "..." && git push` works from here.
 
 ## Files
 | File | What it holds |
