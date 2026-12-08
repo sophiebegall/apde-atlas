@@ -5,8 +5,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const math = el => el && window.renderMathInElement?.(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }, { left: '$', right: '$', display: false }], throwOnError: false, strict: 'ignore' });
 
-  const VIEWS = { hole: '#rabbit-hole-view', arena: '#battle-arena-view', map: '#exam-map-view' };
-  const TABS = { hole: '#hole-tab', arena: '#arena-tab', map: '#map-tab' };
+  const VIEWS = { cards: '#cards-view', hole: '#rabbit-hole-view', arena: '#battle-arena-view', map: '#exam-map-view' };
+  const TABS = { cards: '#cards-tab', hole: '#hole-tab', arena: '#arena-tab', map: '#map-tab' };
   let view = 'hole';
 
   function setView(next) {
@@ -111,7 +111,7 @@
         <li><strong>Past Part II papers</strong>: Dec-25 midterm, Jan-26 exam, Mock 0, Mock 1 (in <code>applied pdes exams/</code>)</li>
       </ul>
       <h3>Two things to know</h3>
-      <p>Half-line reflection (Dec-25 Q3, 8 of 16 points) is <em>not</em> in the typed notes — the derivation here follows the standard argument and the exam's own steps. The official Part II theory list has not been published yet; when it arrives, each item maps onto a room.</p>
+      <p>Half-line reflection (Dec-25 Q3, 8 of 16 points) is <em>not</em> in the typed notes — the derivation here follows the standard argument and the exam's own steps. The Flashcards deck covers the six questions on the 3 December theory sheet.</p>
       <p>Progress is saved in this browser only.</p>
     </article>`;
     if (!dialog.open) dialog.showModal();
@@ -119,5 +119,5 @@
   });
   $('#close-dialog').addEventListener('click', () => dialog.close());
 
-  setView('hole');
+  setView('cards');
 })();

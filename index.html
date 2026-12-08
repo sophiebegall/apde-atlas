@@ -21,6 +21,7 @@
   <script defer src="exam-data.js"></script>
   <script defer src="rabbit-hole.js"></script>
   <script defer src="battle-arena.js"></script>
+  <script defer src="exam-cards.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -29,6 +30,7 @@
     <a href="./" class="brand" aria-label="aPDE Atlas home"><span class="brand-icon">∆</span><strong>aPDE <span>Atlas</span></strong></a>
     <div class="course-label">APPLIED PDEs · PART II <span>/</span> <b>LAPLACE &amp; WAVE</b></div>
     <div class="layout-switch" role="group" aria-label="Choose view">
+      <button id="cards-tab" aria-pressed="false">Flashcards</button>
       <button id="hole-tab" class="active" aria-pressed="true" title="Explore: start broad and dive deeper and deeper">Rabbit hole</button>
       <button id="arena-tab" aria-pressed="false" title="One real exam subquestion at a time: choose the first move">Method Arena</button>
       <button id="map-tab" aria-pressed="false" title="Every Part II subquestion from the four papers, with points">Exam map</button>
@@ -37,6 +39,12 @@
   </header>
   <section id="rabbit-hole-view" class="standalone-view rabbit-hole" aria-label="Rabbit hole: explore Part II from broad to deep" tabindex="-1"></section>
   <section id="battle-arena-view" aria-label="Method Arena" hidden></section>
+  <section id="cards-view" class="standalone-view" aria-label="Flashcards" hidden>
+    <h1>Flashcards</h1>
+    <label>Study deck <select><option value="exam">Exam 2 · all six questions</option><option value="all">All atlas cards</option></select></label>
+    <article class="sv-flashcard"><small></small><h2></h2><p></p><button class="primary" aria-controls="card-answer">Reveal answer</button><div class="card-answer" id="card-answer" hidden></div></article>
+    <nav aria-label="Card navigation"><button class="prev">Previous</button> <button class="next">Next</button></nav>
+  </section>
   <section id="exam-map-view" class="standalone-view" aria-label="Exam map: every Part II subquestion" hidden></section>
   <div id="toast" class="toast" role="status" hidden></div>
   <dialog id="source-dialog"><div class="dialog-head"><span class="eyebrow">ABOUT &amp; SOURCES</span><button id="close-dialog" class="icon-button" aria-label="Close">×</button></div><div id="source-content"></div></dialog>
