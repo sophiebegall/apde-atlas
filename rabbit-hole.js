@@ -1,5 +1,4 @@
-// Rabbit hole view: one "room" per concept, doors to dive deeper, tunnels sideways,
-// a burrow map of what you've discovered, and links to the 18 exam flashcards.
+// Rabbit hole view: rooms, deeper doors, sideways tunnels and links to the six APDE proofs.
 (() => {
   'use strict';
   const atlas = window.RFA_DATA, hd = window.CT_HOLE_DATA, PROOFS = window.CT_PROOFS || {};
@@ -30,6 +29,15 @@
     if (!tests.has(id)) tests.set(id, []);
     tests.get(id).push({ id: cardIdOf(q.id), proof: q.kind === 'long-form', title: q.title });
   }));
+
+  (window.APDE_EXAM_CARDS || []).forEach(card => {
+    const rooms = window.APDE_STUDY_LINKS[card.id].rooms;
+    hd.cardHome[card.id] = rooms[0];
+    rooms.forEach(id => {
+      if (!tests.has(id)) tests.set(id, []);
+      tests.get(id).push({id:card.id, proof:true, title:card.title});
+    });
+  });
 
   // Tunnels: graph edges to nodes that are not parent/child.
   const tunnels = id => {
