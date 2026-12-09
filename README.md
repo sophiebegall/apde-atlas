@@ -13,7 +13,9 @@ then go to http://127.0.0.1:8781 . (Serving it beats opening `index.html` direct
 block `localStorage` on `file://`, and that is where your progress is kept.)
 
 ## Views
-- **Rabbit hole** (home) — 41 rooms, written as a deep dive rather than a revision list: what
+- **Flashcards** (home) — six Exam 2 questions selected with labelled navigation bubbles, with precise statements, numbered exam proofs, key checks, and dated class-note references. Underlined phrases in the statements and proofs open rabbit-hole rooms; separate links connect related proofs and applications; Back restores the open answer. The format follows the CT Atlas. Reflection and forcing from the December notes appear as labelled follow-ups. See [the source map](FLASHCARD-SOURCES.md).
+- **Practice** — eleven problems from the supplied Ferace and tutoring sheets, with separate hints and worked answers, source-page links, and links back to the relevant proofs. See [problem sources and editorial notes](PRACTICE-SOURCES.md).
+- **Rabbit hole** — 41 rooms, written as a deep dive rather than a revision list: what
   harmonic functions are, where the equations come from, the mean-value property and everything it
   forces, the complex-analysis and random-walk readings, Dirichlet's principle and Riemann's gap,
   the vibrating-string argument that produced Fourier series, finite speed and Huygens' principle,
@@ -50,7 +52,12 @@ After that, the usual `git add -A && git commit -m "..." && git push` works from
 | `proof-data.js` | the layered derivations; each has an `exam:` field naming where it was asked |
 | `battle-data.js` | Method Arena encounters |
 | `exam-data.js` | the exam map rows |
-| `app.js` | shell: three views, exam map rendering, about dialog |
+| `exam-card-data.js` | six source-grounded exam answers: statement, proof, remarks and note dates |
+| `exam-cards.js` | flashcard bubbles, reveal/hide and navigation |
+| `study-links.js` | connections between the six cards and rabbit-hole rooms |
+| `practice-data.js`, `practice.js` | eleven sourced problems and the practice view |
+| `sources/` | selected Ferace pages and the supplied two-page tutoring sheet |
+| `app.js` | shell: five views, return-state navigation, exam map rendering, about dialog |
 | `rabbit-hole.js`, `battle-arena.js`, `*.css`, `vendor/` | copied from ct-atlas, lightly patched |
 
 ## When the new material arrives
@@ -60,9 +67,26 @@ After that, the usual `git add -A && git commit -m "..." && git push` works from
   shape, with `node` pointing at a room) and, for a genuinely new *type*, one encounter in
   `battle-data.js`. Nothing else has to change.
 
-## Two caveats baked into the content
-- Half-line **reflection** (Dec-25 Q3, 8 of 16 points) is **not** in the typed lecture notes; the
-  derivation here follows the standard argument and the exam's own sub-steps.
+## Content notes baked into the content
+- Half-line **reflection** is covered in the 1 December 2026 class-note transcription; Q5 links it to d’Alembert as a labelled follow-up.
 - Mock 1 Q3 prints `u_x(0,t) = u_x(0,1) = 0`; read as `u_x(1,t) = 0`.
 - Computed answers in the cards and arena solutions (Dec-25 Q2, Jan-26 Q1/Q2, Mock 1 Q3
   coefficients) were verified with sympy.
+
+## Verify flashcards
+
+There is no build step. Check JavaScript syntax with `node --check exam-card-data.js`
+and `node --check exam-cards.js`, then serve the repository at
+`http://127.0.0.1:8781`. With Playwright CLI installed, run:
+
+```bash
+playwright-cli --session apde-exam open http://127.0.0.1:8781
+playwright-cli --session apde-exam run-code "$(cat tests/browser/exam-cards.js)"
+playwright-cli --session apde-exam run-code "$(cat tests/browser/study-navigation.js)"
+```
+
+The browser check covers all six proofs at desktop/mobile widths, formula
+rendering (including unparsed delimiters), source labels, bubbles, navigation, and the general atlas-card fallback.
+The study-navigation check covers all eleven problems, practice filters, keyboard
+access, formula rendering, and nested return paths that preserve open answers
+at desktop and mobile widths.

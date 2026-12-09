@@ -19,24 +19,41 @@
   <script defer src="proof-data.js"></script>
   <script defer src="battle-data.js"></script>
   <script defer src="exam-data.js"></script>
+  <script defer src="exam-card-data.js"></script>
+  <script defer src="study-links.js"></script>
+  <script defer src="practice-data.js"></script>
   <script defer src="rabbit-hole.js"></script>
   <script defer src="battle-arena.js"></script>
+  <script defer src="exam-cards.js"></script>
+  <script defer src="practice.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#rabbit-hole-view">Skip to the study area</a>
+  <a class="skip" href="#cards-view">Skip to the study area</a>
   <header class="topbar">
     <a href="./" class="brand" aria-label="aPDE Atlas home"><span class="brand-icon">∆</span><strong>aPDE <span>Atlas</span></strong></a>
     <div class="course-label">APPLIED PDEs · PART II <span>/</span> <b>LAPLACE &amp; WAVE</b></div>
     <div class="layout-switch" role="group" aria-label="Choose view">
+      <button id="cards-tab" aria-pressed="false">Flashcards</button>
       <button id="hole-tab" class="active" aria-pressed="true" title="Explore: start broad and dive deeper and deeper">Rabbit hole</button>
+      <button id="practice-tab" aria-pressed="false">Practice</button>
       <button id="arena-tab" aria-pressed="false" title="One real exam subquestion at a time: choose the first move">Method Arena</button>
       <button id="map-tab" aria-pressed="false" title="Every Part II subquestion from the four papers, with points">Exam map</button>
     </div>
     <button class="quiet" id="about">About &amp; sources <span aria-hidden="true">↗</span></button>
   </header>
+  <nav id="study-return" aria-label="Return to previous study view" hidden><button id="study-back" class="secondary"></button></nav>
   <section id="rabbit-hole-view" class="standalone-view rabbit-hole" aria-label="Rabbit hole: explore Part II from broad to deep" tabindex="-1"></section>
   <section id="battle-arena-view" aria-label="Method Arena" hidden></section>
+  <section id="cards-view" class="standalone-view" aria-label="Flashcards" tabindex="-1" hidden>
+    <h1>Flashcards</h1>
+    <p class="subtle">Six Exam 2 questions · state the result, write the proof, check the details.</p>
+    <div id="card-bubbles" role="group" aria-label="Choose an exam flashcard"></div>
+    <button class="atlas-toggle quiet" aria-pressed="false">Browse all atlas cards</button>
+    <article class="sv-flashcard"><small></small><h2 tabindex="-1"></h2><p class="card-source subtle"></p><p class="card-prompt"></p><button class="primary card-reveal" aria-controls="card-answer">Reveal answer</button><div class="card-answer" id="card-answer" hidden></div><section class="card-applications" aria-label="Application problems"></section><section class="card-related" aria-label="Connected proofs"></section></article>
+    <nav aria-label="Card navigation"><button class="prev">Previous</button> <button class="next">Next</button></nav>
+  </section>
+  <section id="practice-view" class="standalone-view" aria-label="Practice problems" tabindex="-1" hidden></section>
   <section id="exam-map-view" class="standalone-view" aria-label="Exam map: every Part II subquestion" hidden></section>
   <div id="toast" class="toast" role="status" hidden></div>
   <dialog id="source-dialog"><div class="dialog-head"><span class="eyebrow">ABOUT &amp; SOURCES</span><button id="close-dialog" class="icon-button" aria-label="Close">×</button></div><div id="source-content"></div></dialog>
