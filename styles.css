@@ -261,3 +261,12 @@
 #practice-view summary:focus-visible{outline:3px solid #9ebd7a;outline-offset:3px;border-radius:10px}
 #practice-view li{margin-bottom:10px}
 @media(max-width:600px){#card-bubbles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#practice-view{padding:20px 14px 48px}.practice-body{padding:0 16px 18px}.practice-problem>summary{padding:16px}.practice-body>details{padding:12px}.study-chip{font-size:12px}.practice-problem h2{font-size:20px}}
+
+/* Wave exercise guide (problem session 10 Dec 2026) */
+.wave-guide{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:18px 22px;margin:14px 0;background:var(--paper)}
+.wave-guide summary{cursor:pointer;list-style:none}
+.wave-guide summary h2{margin:.2rem 0}
+.wave-table{display:grid;gap:.8rem}
+.wave-table section{border-top:1px solid var(--line);padding-top:.5rem}
+.wave-table h3{margin:.2rem 0 .3rem;font-size:1rem}
+.wave-table .katex-display{overflow-x:auto;overflow-y:hidden}

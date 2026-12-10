@@ -14,7 +14,7 @@ block `localStorage` on `file://`, and that is where your progress is kept.)
 
 ## Views
 - **Flashcards** (home) — six Exam 2 questions selected with labelled navigation bubbles, with precise statements, numbered exam proofs, key checks, and dated class-note references. Underlined phrases in the statements and proofs open rabbit-hole rooms; separate links connect related proofs and applications; Back restores the open answer. The format follows the CT Atlas. Reflection and forcing from the December notes appear as labelled follow-ups. See [the source map](FLASHCARD-SOURCES.md).
-- **Practice** — eleven problems from the supplied Ferace and tutoring sheets, with separate hints and worked answers, source-page links, and links back to the relevant proofs. See [problem sources and editorial notes](PRACTICE-SOURCES.md).
+- **Practice** — opens with the wave exercise guide from the problem session (10 Dec 2026): read off c, decide string type, source and boundary conditions, then the matching formula with its one-line why. Then sixteen problems: Ferace, tutoring and the five problem-session exercises (filter *Problem session 10 Dec*; that PDF stays in `aPDE/` and is not published), with separate hints and worked answers, source-page links, and links back to the relevant proofs. See [problem sources and editorial notes](PRACTICE-SOURCES.md).
 - **Rabbit hole** — 41 rooms, written as a deep dive rather than a revision list: what
   harmonic functions are, where the equations come from, the mean-value property and everything it
   forces, the complex-analysis and random-walk readings, Dirichlet's principle and Riemann's gap,
@@ -55,7 +55,8 @@ After that, the usual `git add -A && git commit -m "..." && git push` works from
 | `exam-card-data.js` | six source-grounded exam answers: statement, proof, remarks and note dates |
 | `exam-cards.js` | flashcard bubbles, reveal/hide and navigation |
 | `study-links.js` | connections between the six cards and rabbit-hole rooms |
-| `practice-data.js`, `practice.js` | eleven sourced problems and the practice view |
+| `practice-data.js`, `practice.js` | sixteen sourced problems and the practice view |
+| `wave-guide.js` | the wave exercise guide shown at the top of Practice |
 | `sources/` | selected Ferace pages and the supplied two-page tutoring sheet |
 | `app.js` | shell: five views, return-state navigation, exam map rendering, about dialog |
 | `rabbit-hole.js`, `battle-arena.js`, `*.css`, `vendor/` | copied from ct-atlas, lightly patched |

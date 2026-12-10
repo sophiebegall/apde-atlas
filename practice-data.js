@@ -3,6 +3,7 @@
 (() => {
   const R = String.raw;
   const ferace = (pages, excerptPage) => ({label: `Ferace · PDF pp. ${pages}`, href: `sources/ferace-selected-exercises.pdf#page=${excerptPage}`});
+  const session = n => ({label: `Problem session 10 Dec 2026 · Ex. ${n}`, href: null});
   const tutoring = page => ({label: `Tutoring 12-10-2026 · PDF p. ${page}`, href: `sources/tutoring-12-10-2026.pdf#page=${page}`});
   window.APDE_PRACTICE = [
     {
@@ -81,6 +82,41 @@
       statement:R`<p><strong>Tutoring, P4.</strong> Solve \(u_{tt}-u_{xx}=0\) for \(x>0,t>0\), with \(u(x,0)=0\), \(u(0,t)=2t\), and</p>\[u_t(x,0)=h(x)=\begin{cases}1,&0\le x<4,\\x-3,&x\ge4.\end{cases}\]`,
       hint:R`<p>Lift \(2t\), so the remaining velocity is \(q=h-2\). Oddly extend \(q\). An antiderivative of that odd extension is even.</p>`,
       answer:R`<p>Let \(v=u-2t\). It has zero displacement and boundary value, and initial velocity \(q(x)=-1\) for \(0<x<4\), \(q(x)=x-5\) for \(x\ge4\). Define, for \(r\ge0\),</p>\[J(r)=\int_0^r q(s)\,ds=-r+\tfrac12(r-4)_+^2,\qquad z_+=\max(z,0).\]<p>An antiderivative of the odd extension \(q_o\) is \(J(|y|)\). Hence reflection and d’Alembert give</p>\[\boxed{u(x,t)=2t+\tfrac12\bigl[J(x+t)-J(|x-t|)\bigr].}\]<p>At \(x=0\), the bracket vanishes; at \(t=0\), \(u=0\), while \(u_t=2+J'(x)=h(x)\). Splitting at \(x=t\) and \(x\pm t=4\) gives elementary polynomial pieces.</p><p><strong>Regularity check:</strong> the boundary velocity is \(2\), but \(h(0+)=1\). Thus a derivative jump propagates along \(x=t\); this is a piecewise-classical solution, not a classical solution on the whole closed quarter-plane.</p>`
+    },
+    {
+      id:'session-finite-neumann', topic:'wave', session:1, title:'Finite string, free ends: match the modes', source:session(1), cards:['Q6'], rooms:['interval','neumann-wave'],
+      connection:'Checklist: no source, finite string, Neumann at both ends → cosine series plus a drifting mean. The data are already modes, so only matching is needed.',
+      statement:R`<p><strong>Problem session, Ex. 1.</strong> Solve \(u_{tt}-4u_{xx}=0\) with \(u(0,x)=\cos(2x)\), \(u_t(0,x)=3-\cos(4x)\).</p><p class="subtle">The board gives no interval; the cosines and the class note “homogeneous Neumann BC” mean \(x\in(0,\pi)\) with \(u_x=0\) at both ends.</p>`,
+      hint:R`<p>\(c=2\), \(l=\pi\), so mode \(k\) is \(\cos(kx)\) with frequency \(\omega_k=2k\). Write \(u=A_0+B_0t+\sum_k[A_k\cos2kt+B_k\sin2kt]\cos kx\). At \(t=0\), differentiating \(\sin2kt\) brings out a factor \(2k\).</p>`,
+      answer:R`<p>Displacement: \(A_0+\sum A_k\cos kx=\cos2x\) gives \(A_2=1\), all others 0.</p><p>Velocity: \(B_0+\sum 2kB_k\cos kx=3-\cos4x\) gives \(B_0=3\) and \(8B_4=-1\), so \(B_4=-\tfrac18\).</p>\[\boxed{u(t,x)=3t+\cos(4t)\cos(2x)-\tfrac18\sin(8t)\cos(4x)}\]<p><strong>Check (sympy):</strong> it solves the PDE, both initial conditions and \(u_x=0\) at \(0,\pi\). The board wrote \(-\sin(8t)\cos(4x)\), forgetting to divide by \(\omega_4=8\): that is the trap.</p>`
+    },
+    {
+      id:'session-infinite-source', topic:'wave', session:2, title:'Infinite string with a source: d’Alembert + Duhamel', source:session(2), cards:['Q5'], rooms:['dalembert','forced'],
+      connection:'Checklist: source, infinite string, no boundary → d’Alembert for the data plus the Duhamel double integral.',
+      statement:R`<p><strong>Problem session, Ex. 2.</strong> Solve \(u_{tt}-c^2u_{xx}=x\) for \(t>0\), \(x\in\mathbb R\), with \(u(0,x)=\tfrac{x^2}{2}\) and \(u_t(0,x)=\sin x\).</p>`,
+      hint:R`<p>Three terms: the average of \(g(x\pm ct)\), \(\frac1{2c}\int_{x-ct}^{x+ct}\sin y\,dy\), and \(\frac1{2c}\int_0^t\int_{x-c(t-s)}^{x+c(t-s)}y\,dy\,ds\). In the inner integral, \(\int y\,dy\) over a symmetric interval around \(x\) is \(x\) times its length.</p>`,
+      answer:R`<ol><li>\(\tfrac14[(x-ct)^2+(x+ct)^2]=\tfrac12(x^2+c^2t^2)\).</li><li>\(\frac1{2c}[\cos(x-ct)-\cos(x+ct)]=\frac1c\sin(ct)\sin x\).</li><li>The inner integral is \(x\cdot2c(t-s)\), so \(\frac1{2c}\int_0^t2cx(t-s)\,ds=\frac{xt^2}2\).</li></ol>\[\boxed{u(t,x)=\frac{x^2+c^2t^2}{2}+\frac1c\sin(ct)\sin x+\frac{xt^2}{2}}\]<p><strong>Check (sympy):</strong> \(u_{tt}-c^2u_{xx}=x\) and both initial conditions hold.</p>`
+    },
+    {
+      id:'session-tent', topic:'wave', session:3, title:'Tent profile: regions and a sketch', source:session(3), cards:['Q5'], rooms:['regions','profile','domain-dependence'],
+      connection:'Piecewise data, zero velocity: draw the characteristic lines through the corners of g, then sketch two half-height copies moving apart.',
+      statement:R`<p><strong>Problem session, Ex. 3.</strong> Solve \(u_{tt}-u_{xx}=0\), \(t>0\), \(x\in\mathbb R\), with \(u_t(0,x)=0\) and</p>\[u(0,x)=\begin{cases}1-|x|,&|x|\le1\\0,&|x|>1.\end{cases}\]<p>Find the solution and sketch it at \(t=\tfrac12\) and \(t=1\).</p>`,
+      hint:R`<p>\(u=\tfrac12[g(x-t)+g(x+t)]\). The corners of \(g\) are at \(-1,0,1\): draw \(x\pm t=-1,0,1\). Where both shifted copies are inside \([-1,1]\) you get both tents; where one is outside it contributes 0.</p>`,
+      answer:R`<p>Inside the band where both \(|x-t|\le1\) and \(|x+t|\le1\): \(u=1-\tfrac12(|x+t|+|x-t|)\). Where only \(|x+t|\le1\): \(u=\tfrac12-\tfrac12|x+t|\). Where only \(|x-t|\le1\): \(u=\tfrac12-\tfrac12|x-t|\). Elsewhere \(u=0\).</p><p><strong>\(t=\tfrac12\):</strong> a trapezoid: flat at height \(\tfrac12\) on \([-\tfrac12,\tfrac12]\), straight down to 0 at \(\pm\tfrac32\).</p><p><strong>\(t=1\):</strong> two tents of height \(\tfrac12\), peaks at \(\pm1\), supported on \([-2,0]\) and \([0,2]\), touching 0 at \(x=0\). For \(t>1\) they separate.</p>`
+    },
+    {
+      id:'session-half-line', topic:'wave', session:4, title:'Half-line: odd vs even extension', source:session(4), cards:['Q5'], rooms:['reflection','dalembert'],
+      connection:'Checklist: no source, half-line → extend the data (odd for a fixed end, even for a free end) and apply d’Alembert. Homework, solved in class on Friday 11 Dec.',
+      statement:R`<p><strong>Problem session, Ex. 4 (homework).</strong> Solve \(u_{tt}-c^2u_{xx}=0\) for \(t>0\), \(x>0\), with \(u(0,x)=xe^{-x}\), \(u_t(0,x)=0\). When extending to \(\mathbb R\), consider both Dirichlet and Neumann boundary conditions at \(x=0\).</p>`,
+      hint:R`<p>The odd extension of \(xe^{-x}\) is \(xe^{-|x|}\); the even one is \(|x|e^{-|x|}\). With \(h=0\) only the \(g\)-part of d’Alembert is left.</p>`,
+      answer:R`<p><strong>Dirichlet</strong> \(u(t,0)=0\), odd extension:</p>\[u(t,x)=\tfrac12\Big[(x-ct)e^{-|x-ct|}+(x+ct)e^{-(x+ct)}\Big].\]<p><strong>Neumann</strong> \(u_x(t,0)=0\), even extension:</p>\[u(t,x)=\tfrac12\Big[|x-ct|\,e^{-|x-ct|}+(x+ct)e^{-(x+ct)}\Big].\]<p>For \(x\ge ct\) both are plain d’Alembert; they differ only where \(x<ct\), after the echo has come back from the wall: flipped (Dirichlet) or upright (Neumann).</p><p><strong>Check (sympy):</strong> both solve the PDE in each region and meet their boundary condition. Remark: \(g(0)=0\) fits Dirichlet, but \(g'(0)=1\neq0\), so the Neumann solution has a corner along \(x=ct\) (a weak solution there).</p>`
+    },
+    {
+      id:'session-neumann-series', topic:'wave', session:5, title:'Finite string, free ends: coefficients by integrals', source:session(5), cards:['Q6'], rooms:['interval','neumann-wave'],
+      connection:'Same checklist answer as Ex. 1, but the data are not cosine modes, so the coefficients come from integrals.',
+      statement:R`<p><strong>Problem session, Ex. 5 (homework).</strong> Solve \(u_{tt}-c^2u_{xx}=0\), \(t>0\), \(x\in(0,l)\), with \(u_x(t,0)=u_x(t,l)=0\), \(u(0,x)=\sin\frac{\pi x}{l}\), \(u_t(0,x)=x\).</p>`,
+      hint:R`<p>Cosine series with \(\omega_n=\frac{n\pi c}{l}\). Means first: \(A_0=\frac1l\int_0^l\sin\frac{\pi x}{l}dx\), \(B_0=\frac1l\int_0^lx\,dx\). For \(A_n\), use \(2\sin a\cos b=\sin(a+b)+\sin(a-b)\); for \(B_n\), integrate by parts.</p>`,
+      answer:R`<p>\(A_0=\frac2\pi\), \(B_0=\frac l2\). For \(n\ge1\): \(A_n=-\frac{4}{\pi(n^2-1)}\) for even \(n\), \(0\) for odd \(n\); \(\omega_nB_n=\frac{2l}{n^2\pi^2}((-1)^n-1)\), so \(B_n=-\frac{4l^2}{c\pi^3n^3}\) for odd \(n\), 0 for even \(n\).</p>\[\boxed{u=\frac2\pi+\frac l2t-\sum_{n\text{ even}}\frac{4}{\pi(n^2-1)}\cos\tfrac{n\pi ct}{l}\cos\tfrac{n\pi x}{l}-\sum_{n\text{ odd}}\frac{4l^2}{c\pi^3n^3}\sin\tfrac{n\pi ct}{l}\cos\tfrac{n\pi x}{l}}\]<p><strong>Check (sympy):</strong> coefficients \(n\le6\) computed by integration. The \(\frac l2t\) term is the free string drifting: its mean velocity is \(\frac l2\).</p>`
     }
   ];
   // HTML must not interpret a TeX inequality as a tag.
