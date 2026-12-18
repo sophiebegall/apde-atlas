@@ -6,9 +6,9 @@
 
 > Minimise that energy and you get the solution. Riemann thought this was obvious. It wasn’t.
 
-There is a variational way to see the whole chapter: among all functions with the given boundary values, the [harmonic](./harmonic.md) one is the unique minimiser of the Dirichlet energy $\int_D|\nabla u|^2$. The soap film is not merely harmonic by accident — it is harmonic *because* it minimises stretching.
+There is a variational way to see the whole chapter: among all functions with the given boundary values, the [[harmonic|harmonic]] one is the unique minimiser of the Dirichlet energy $\int_D|\nabla u|^2$. The soap film is not merely harmonic by accident — it is harmonic *because* it minimises stretching.
 
-Riemann built much of his [complex analysis](./complex.md) on this, arguing that a minimum must exist because the energy is non-negative. Weierstrass objected in 1870: being bounded below is not the same as attaining a minimum, and he produced a variational problem where no minimiser exists. A central piece of 19th-century analysis was suddenly unsupported.
+Riemann built much of his [[complex|complex analysis]] on this, arguing that a minimum must exist because the energy is non-negative. Weierstrass objected in 1870: being bounded below is not the same as attaining a minimum, and he produced a variational problem where no minimiser exists. A central piece of 19th-century analysis was suddenly unsupported.
 
 Hilbert repaired the principle around 1900, and the repair — find a minimising sequence, prove it converges in the right function space, show the limit is a genuine solution — grew into Sobolev spaces, weak solutions, and the direct method of the calculus of variations. One of the places where "is this intuitive argument actually valid?" reshaped a whole field.
 
@@ -16,4 +16,4 @@ Hilbert repaired the principle around 1900, and the repair — find a minimising
 
 **Example.** The same principle is why finite-element methods work: minimise the energy over a finite-dimensional space of candidates and you get an approximate harmonic function.
 
-**Came from:** [The energy argument](./energy-laplace.md)
+**Came from:** [[energy-laplace|The energy argument]]

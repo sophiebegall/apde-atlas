@@ -6,7 +6,7 @@
 
 > Four points on characteristics, one identity, no computation.
 
-Draw a parallelogram whose four sides lie on [characteristics](./domain-dependence.md). Then the sums of the values at opposite corners agree: $u(A)+u(C)=u(B)+u(D)$. No integration, no data — a purely geometric identity that any solution must satisfy.
+Draw a parallelogram whose four sides lie on [[domain-dependence|characteristics]]. Then the sums of the values at opposite corners agree: $u(A)+u(C)=u(B)+u(D)$. No integration, no data — a purely geometric identity that any solution must satisfy.
 
 It follows instantly from $u=F(x+ct)+G(x-ct)$: opposite corners use the same four characteristic coordinates. It is useful as a tool (it propagates values into corners of a domain, which is how one solves problems in a wedge or on a half-line by hand) and as a check on an answer.
 
@@ -20,7 +20,7 @@ It follows instantly from $u=F(x+ct)+G(x-ct)$: opposite corners use the same fou
 
 1. Write $u=F(x+ct)+G(x-ct)$.
 
-   Immediate from [d'Alembert](./dalembert.md): $F(\xi)=\frac{g(\xi)}{2}+\frac{1}{2c}\int_0^\xi h$, $G(\eta)=\frac{g(\eta)}{2}-\frac{1}{2c}\int_0^\eta h$.
+   Immediate from [[dalembert|d'Alembert]]: $F(\xi)=\frac{g(\xi)}{2}+\frac{1}{2c}\int_0^\xi h$, $G(\eta)=\frac{g(\eta)}{2}-\frac{1}{2c}\int_0^\eta h$.
 
 2. Label the vertices by their characteristic coordinates.
 
@@ -30,4 +30,4 @@ It follows instantly from $u=F(x+ct)+G(x-ct)$: opposite corners use the same fou
 
    $u(A)+u(C)=G(\xi_1)+F(\xi_3)+G(\xi_2)+F(\xi_4)$ and $u(B)+u(D)=G(\xi_2)+F(\xi_3)+G(\xi_1)+F(\xi_4)$. The same four terms, so $u(A)+u(C)=u(B)+u(D)$.
 
-**Came from:** [d’Alembert’s formula](./dalembert.md)
+**Came from:** [[dalembert|d’Alembert’s formula]]

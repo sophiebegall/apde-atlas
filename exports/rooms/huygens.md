@@ -16,4 +16,4 @@ It is hard to overstate how convenient our three dimensions are. Speech, music a
 
 **Example.** In one dimension the $h$-term is an integral over the whole interval, so 1D has a tail too: a struck string keeps a residual displacement.
 
-**Came from:** [Finite speed: dependence and influence](./domain-dependence.md)
+**Came from:** [[domain-dependence|Finite speed: dependence and influence]]

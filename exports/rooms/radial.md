@@ -6,9 +6,9 @@
 
 > Start with the simplest case: what if it only depends on the distance?
 
-Ask the simplest possible question: what does a [harmonic function](./harmonic.md) look like if it depends only on the distance $r$ from a point? Symmetry kills all but one variable, and Laplace's equation collapses to an ODE in which the unknown $v$ never appears — only $v'$ and $v''$. So it is really a first-order equation, and solving it takes one line.
+Ask the simplest possible question: what does a [[harmonic|harmonic function]] look like if it depends only on the distance $r$ from a point? Symmetry kills all but one variable, and Laplace's equation collapses to an ODE in which the unknown $v$ never appears — only $v'$ and $v''$. So it is really a first-order equation, and solving it takes one line.
 
-The answer is $v'(r)=a\,r^{1-n}$, which integrates to a power of $r$ — except in two dimensions, where the exponent is exactly $-1$ and you get a logarithm instead. That single accident is behind most of what makes the plane different from space: in 2D the potential of a [point source](./fundamental.md) grows without bound at infinity rather than decaying, which is why there is no two-dimensional Newtonian gravity worth the name, and why electrostatics of a line charge looks so unlike that of a point charge.
+The answer is $v'(r)=a\,r^{1-n}$, which integrates to a power of $r$ — except in two dimensions, where the exponent is exactly $-1$ and you get a logarithm instead. That single accident is behind most of what makes the plane different from space: in 2D the potential of a [[fundamental|point source]] grows without bound at infinity rather than decaying, which is why there is no two-dimensional Newtonian gravity worth the name, and why electrostatics of a line charge looks so unlike that of a point charge.
 
 Physically this is the field of a point mass or point charge: the flux through every sphere is the same, and the surface area $\propto r^{n-1}$ is what dictates the $r^{1-n}$ in the derivative.
 
@@ -46,8 +46,8 @@ $$v(r)=\begin{cases}b\log r+c,& n=2,\\ b\,r^{2-n}+c,& n\ge3.\end{cases}$$
 
 4. Normalise to get Γ.
 
-   Choosing $b$ so that the outward flux through every sphere is $1$ gives $\Gamma=-\frac{1}{2\pi}\log|x|$ for $n=2$ and $\Gamma=\frac{1}{n(n-2)\alpha(n)}|x|^{2-n}$ for $n\ge3$, i.e. $\frac{1}{4\pi|x|}$ when $n=3$. Then $-\Delta\Gamma=\delta_0$. [The fundamental solution](./fundamental.md)
+   Choosing $b$ so that the outward flux through every sphere is $1$ gives $\Gamma=-\frac{1}{2\pi}\log|x|$ for $n=2$ and $\Gamma=\frac{1}{n(n-2)\alpha(n)}|x|^{2-n}$ for $n\ge3$, i.e. $\frac{1}{4\pi|x|}$ when $n=3$. Then $-\Delta\Gamma=\delta_0$. [[fundamental|The fundamental solution]]
 
-**Came from:** [Laplace & Poisson](./laplace.md)
+**Came from:** [[laplace|Laplace & Poisson]]
 
-**Doors from here:** [The fundamental solution Γ](./fundamental.md)
+**Doors from here:** [[fundamental|The fundamental solution Γ]]

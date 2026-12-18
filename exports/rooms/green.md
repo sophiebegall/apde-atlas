@@ -6,7 +6,7 @@
 
 > A point source in a room with walls. Green worked this out in a mill in Nottingham.
 
-$\Gamma$ solves the point-source problem but knows nothing about walls. Green's idea: keep the [point source](./fundamental.md), then add a [harmonic](./harmonic.md) correction chosen so that the sum vanishes on the boundary. The corrected object $G$ is the field of a unit source in a *grounded* container — and with it you can write the solution of the whole boundary-value problem as an integral.
+$\Gamma$ solves the point-source problem but knows nothing about walls. Green's idea: keep the [[fundamental|point source]], then add a [[harmonic|harmonic]] correction chosen so that the sum vanishes on the boundary. The corrected object $G$ is the field of a unit source in a *grounded* container — and with it you can write the solution of the whole boundary-value problem as an integral.
 
 Two things are worth pausing on. First, $G$ depends only on the domain, not on the data: compute it once, and every source and every boundary condition on that domain becomes an integral. Second, $G$ is symmetric, $G(x,y)=G(y,x)$ — the field at $y$ due to a source at $x$ equals the field at $x$ due to a source at $y$. That reciprocity is a genuine physical law (Green's reciprocity), and the proof is a clean application of the divergence theorem.
 
@@ -18,6 +18,6 @@ $$u(x)=\int_\Omega G(x,y)f(y)\,dy-\int_{\partial\Omega}g(y)\,\partial_\nu G(x,y)
 
 **Example.** George Green published this in 1828, privately, in Nottingham; it was rediscovered by Kelvin five years after Green's death and has been in every physics course since.
 
-**Came from:** [The fundamental solution Γ](./fundamental.md)
+**Came from:** [[fundamental|The fundamental solution Γ]]
 
-**Doors from here:** [The method of images](./images.md)
+**Doors from here:** [[images|The method of images]]

@@ -6,11 +6,11 @@
 
 > One property turns out to be the whole story: every value is the average of its neighbours.
 
-Here is the fact that makes [harmonic functions](./harmonic.md) behave: **the value at a point equals the average of the values on any sphere around it** (and on any ball). Not approximately — exactly, for every radius that fits inside the domain.
+Here is the fact that makes [[harmonic|harmonic functions]] behave: **the value at a point equals the average of the values on any sphere around it** (and on any ball). Not approximately — exactly, for every radius that fits inside the domain.
 
 Read it as a local balance law. If a point were hotter than its surroundings, heat would flow away and the state would not be steady. Harmonicity is precisely the statement that no point is out of step with its neighbourhood.
 
-Almost every structural theorem in the chapter is a corollary: no interior maximum, smoothness, [Liouville](./smoothness.md), [uniqueness](./uniqueness.md), [Poisson's formula](./poisson-formula.md). It is even an equivalent definition — a continuous function with the mean-value property is automatically $C^\infty$ and harmonic.
+Almost every structural theorem in the chapter is a corollary: no interior maximum, smoothness, [[smoothness|Liouville]], [[uniqueness|uniqueness]], [[poisson-formula|Poisson's formula]]. It is even an equivalent definition — a continuous function with the mean-value property is automatically $C^\infty$ and harmonic.
 
 **Precisely.** If $\Delta u=0$ in $\Omega$ and $\overline{B_r(x)}\subset\Omega$, then
 
@@ -42,10 +42,10 @@ $$u(x)=\fint_{\partial B_r(x)}u\,dS=\fint_{B_r(x)}u\,dy.$$
 
 5. The converse holds as well.
 
-   A continuous $u$ with the mean-value property for all small balls is $C^\infty$ and harmonic: if $\Delta u(x)>0$ somewhere, then $\phi'(r)>0$ for small $r$ and the averages could not be constant. So this property can replace the equation as the definition. [What it forces](./maxprinciple.md)
+   A continuous $u$ with the mean-value property for all small balls is $C^\infty$ and harmonic: if $\Delta u(x)>0$ somewhere, then $\phi'(r)>0$ for small $r$ and the averages could not be constant. So this property can replace the equation as the definition. [[maxprinciple|What it forces]]
 
-**Came from:** [Harmonic functions](./harmonic.md)
+**Came from:** [[harmonic|Harmonic functions]]
 
-**Doors from here:** [The maximum principle](./maxprinciple.md) · [Harmonic = a fair game](./random-walk.md) · [Smoothness and Liouville](./smoothness.md)
+**Doors from here:** [[maxprinciple|The maximum principle]] · [[random-walk|Harmonic = a fair game]] · [[smoothness|Smoothness and Liouville]]
 
-**Tunnels:** [Poisson’s formula, and harmonic measure](./poisson-formula.md) (At the centre of a disk.)
+**Tunnels:** [[poisson-formula|Poisson’s formula, and harmonic measure]] (At the centre of a disk.)

@@ -8,7 +8,7 @@
 
 The formula says exactly what a plucked and struck string does: the initial shape splits in half, one half running each way, while the initial velocity is accumulated over everything that could have reached you — the interval $[x-ct,x+ct]$.
 
-It is one of the very few PDEs with a complete, explicit, elementary solution formula, and you can read all the qualitative facts straight off it. [Uniqueness](./uniqueness.md): every solution has this form. Stability: small changes in the data give small changes in $u$. Reversibility: the formula works equally well for $t<0$. Regularity, and its limits: $u$ is exactly as smooth as the data, never smoother — unlike the [heat equation](./heat-vs-wave.md).
+It is one of the very few PDEs with a complete, explicit, elementary solution formula, and you can read all the qualitative facts straight off it. [[uniqueness|Uniqueness]]: every solution has this form. Stability: small changes in the data give small changes in $u$. Reversibility: the formula works equally well for $t<0$. Regularity, and its limits: $u$ is exactly as smooth as the data, never smoother — unlike the [[heat-vs-wave|heat equation]].
 
 **Precisely.** $$u(x,t)=\frac{g(x-ct)+g(x+ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}h(y)\,dy$$
 
@@ -22,7 +22,7 @@ It is one of the very few PDEs with a complete, explicit, elementary solution fo
 
 1. Set $v=u_t+cu_x$; then $v_t-cv_x=0$, so $v=\psi(x+ct)$.
 
-   The factorisation says $(\partial_t-c\partial_x)v=0$. A left-going transport equation has general solution $v(x,t)=\psi(x+ct)$ for an arbitrary differentiable ψ. [The factorisation](./factorisation.md)
+   The factorisation says $(\partial_t-c\partial_x)v=0$. A left-going transport equation has general solution $v(x,t)=\psi(x+ct)$ for an arbitrary differentiable ψ. [[factorisation|The factorisation]]
 
 2. Solve $u_t+cu_x=\psi(x+ct)$ by characteristics.
 
@@ -44,10 +44,10 @@ It is one of the very few PDEs with a complete, explicit, elementary solution fo
 
    $$u=g(x-ct)+\frac{1}{2c}\int_{x-ct}^{x+ct}\!\big(h(y)+cg'(y)\big)dy=\frac{g(x-ct)+g(x+ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}\!h(y)\,dy,$$
    
-    using $\frac12\big(g(x+ct)-g(x-ct)\big)=\frac{1}{2}\int_{x-ct}^{x+ct}g'$. For the [parallelogram law](./parallelogram.md), write $u=F(x+ct)+G(x-ct)$: [the four-vertex identity](./parallelogram.md).
+    using $\frac12\big(g(x+ct)-g(x-ct)\big)=\frac{1}{2}\int_{x-ct}^{x+ct}g'$. For the [[parallelogram|parallelogram law]], write $u=F(x+ct)+G(x-ct)$: [[parallelogram|the four-vertex identity]].
 
-**Came from:** [Two signals, left and right](./factorisation.md)
+**Came from:** [[factorisation|Two signals, left and right]]
 
-**Doors from here:** [Finite speed: dependence and influence](./domain-dependence.md) · [The parallelogram law](./parallelogram.md) · [Driving the wave: Duhamel](./forced.md)
+**Doors from here:** [[domain-dependence|Finite speed: dependence and influence]] · [[parallelogram|The parallelogram law]] · [[forced|Driving the wave: Duhamel]]
 
-**Tunnels:** [The vibrating string argument](./string-story.md) (Travelling waves (d’Alembert).) · [Walls, echoes and images](./reflection.md) (Reflection reduces to d’Alembert.)
+**Tunnels:** [[string-story|The vibrating string argument]] (Travelling waves (d’Alembert).) · [[reflection|Walls, echoes and images]] (Reflection reduces to d’Alembert.)

@@ -6,9 +6,9 @@
 
 > And why the edge of the room determines everything inside it.
 
-Prescribe the values on the edge of a bounded domain, and there is exactly one [harmonic function](./harmonic.md) inside with those values. Nothing else is free: no initial condition, no hidden parameter. A steady state has forgotten its history.
+Prescribe the values on the edge of a bounded domain, and there is exactly one [[harmonic|harmonic function]] inside with those values. Nothing else is free: no initial condition, no hidden parameter. A steady state has forgotten its history.
 
-The argument is three lines — subtract two solutions, and the difference is harmonic with zero boundary data, so by the [maximum principle](./maxprinciple.md) it is squeezed to zero — but the moral is bigger. It is what makes "boundary-value problem" the right phrase for the whole chapter, and it is why the solution operator can be written as an integral against the boundary data (the [Poisson kernel](./poisson-formula.md), [Green's function](./green.md)).
+The argument is three lines — subtract two solutions, and the difference is harmonic with zero boundary data, so by the [[maxprinciple|maximum principle]] it is squeezed to zero — but the moral is bigger. It is what makes "boundary-value problem" the right phrase for the whole chapter, and it is why the solution operator can be written as an integral against the boundary data (the [[poisson-formula|Poisson kernel]], [[green|Green's function]]).
 
 Boundedness is doing real work. On an unbounded domain the maximum need not be attained, and uniqueness fails without a condition at infinity: on a half-plane, $u=0$ and $u=y$ have the same boundary values.
 
@@ -26,14 +26,14 @@ Boundedness is doing real work. On an unbounded domain the maximum need not be a
 
 2. Apply the weak maximum principle twice.
 
-   $\max_{\overline D}w=\max_{\partial D}w=0$, and applying the same to $-w$ (also harmonic) gives $\min_{\overline D}w=0$. Hence $w\equiv0$. [Why the maximum sits on the boundary](./maxprinciple.md)
+   $\max_{\overline D}w=\max_{\partial D}w=0$, and applying the same to $-w$ (also harmonic) gives $\min_{\overline D}w=0$. Hence $w\equiv0$. [[maxprinciple|Why the maximum sits on the boundary]]
 
 3. Where boundedness of $D$ was used.
 
    On an unbounded domain $\overline D$ is not compact and the maximum need not be attained — uniqueness then needs an extra condition at infinity. Say this sentence: it is often the difference between 1 and 2 marks.
    
-   Alternative route with the same hypotheses: [the energy argument](./energy-laplace.md).
+   Alternative route with the same hypotheses: [[energy-laplace|the energy argument]].
 
-**Came from:** [The maximum principle](./maxprinciple.md)
+**Came from:** [[maxprinciple|The maximum principle]]
 
-**Doors from here:** [The energy argument](./energy-laplace.md)
+**Doors from here:** [[energy-laplace|The energy argument]]

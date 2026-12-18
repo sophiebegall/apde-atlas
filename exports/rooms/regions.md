@@ -6,7 +6,7 @@
 
 > With a jump in the data, the picture is the answer.
 
-When the initial data are piecewise, the solution is piecewise too, and the seams travel along [characteristics](./domain-dependence.md). Drawing the lines through the break points is not a presentational step — it *is* the solution, since in each region the formula reduces to one fixed expression.
+When the initial data are piecewise, the solution is piecewise too, and the seams travel along [[domain-dependence|characteristics]]. Drawing the lines through the break points is not a presentational step — it *is* the solution, since in each region the formula reduces to one fixed expression.
 
 Every jump in the data splits in two and the halves separate at speed $c$, which is the clearest visual demonstration that the wave equation propagates singularities rather than smoothing them.
 
@@ -14,6 +14,6 @@ Every jump in the data splits in two and the halves separate at speed $c$, which
 
 **Example.** Mock 0 Q2, $c=1$, $h=\cos x$: the velocity term integrates to $\cos x\sin t$ everywhere, and the shape term takes the values $20,15,10,5,0$ across the regions cut by $x\pm t=\pm1$.
 
-**Came from:** [Finite speed: dependence and influence](./domain-dependence.md)
+**Came from:** [[domain-dependence|Finite speed: dependence and influence]]
 
-**Doors from here:** [The picture at one fixed time](./profile.md)
+**Doors from here:** [[profile|The picture at one fixed time]]

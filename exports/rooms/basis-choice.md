@@ -6,7 +6,7 @@
 
 > Sines or cosines? The boundary decides, not the equation.
 
-The [eigenfunctions](./sep-polar.md) are not a property of the equation; they are a property of the *boundary conditions*. The sides carrying zero data define the eigenvalue problem, and the remaining sides merely supply coefficients.
+The [[sep-polar|eigenfunctions]] are not a property of the equation; they are a property of the *boundary conditions*. The sides carrying zero data define the eigenvalue problem, and the remaining sides merely supply coefficients.
 
 Zero values at both ends admits $\sin$: a mode must vanish where the string is pinned. Zero slopes admits $\cos$, and crucially also the constant mode $n=0$ — a uniform state is compatible with insulated walls but not with cold ones. Mixed conditions give half-integer modes.
 
@@ -16,4 +16,4 @@ One geometry, two bases, depending on one line of the problem statement. It is t
 
 **Example.** The tutoring square (zeros on the vertical sides → sines) and Dec-25 Q2 (zero normal derivative there → cosines, plus a constant mode) are the same picture with different edges.
 
-**Came from:** [Rectangles](./sep-rect.md)
+**Came from:** [[sep-rect|Rectangles]]

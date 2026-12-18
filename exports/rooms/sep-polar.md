@@ -6,9 +6,9 @@
 
 > How do you actually find a solution? Let the shape of the domain choose the basis.
 
-Separation of variables looks like a trick — "try $u=f(r)g(\theta)$" — but it is the shadow of something structural. A symmetric domain has natural vibration modes, the eigenfunctions of the Laplacian on it; the equation acts diagonally on them, so a problem becomes a list of independent one-variable problems. [Fourier](./string-story.md)'s insight was that the data can always be rewritten in that basis.
+Separation of variables looks like a trick — "try $u=f(r)g(\theta)$" — but it is the shadow of something structural. A symmetric domain has natural vibration modes, the eigenfunctions of the Laplacian on it; the equation acts diagonally on them, so a problem becomes a list of independent one-variable problems. [[string-story|Fourier]]'s insight was that the data can always be rewritten in that basis.
 
-On a circle the modes are forced by geometry alone. An angular function must be $2\pi$-periodic, and that single requirement quantises the separation constant to $n^2$, giving $\cos n\theta$ and $\sin n\theta$ — no boundary condition needed. The [radial](./radial.md) part then solves a scale-invariant (Euler) equation, whose solutions are powers of $r$, with $\log r$ as the degenerate twin for $n=0$.
+On a circle the modes are forced by geometry alone. An angular function must be $2\pi$-periodic, and that single requirement quantises the separation constant to $n^2$, giving $\cos n\theta$ and $\sin n\theta$ — no boundary condition needed. The [[radial|radial]] part then solves a scale-invariant (Euler) equation, whose solutions are powers of $r$, with $\log r$ as the degenerate twin for $n=0$.
 
 The familiar $r^n\cos n\theta$ are just $\mathrm{Re}(x+iy)^n$ in disguise — the complex picture again.
 
@@ -40,14 +40,14 @@ $$\frac{r^2f''+rf'}{f}=-\frac{g''}{g}=\lambda.$$
 
 4. Discard what is singular inside the domain.
 
-   On a disk, $f$ must be defined at $r=0$, killing $r^{-n}$ and $\log r$. On an [annulus](./annulus.md) nothing is killed. [Is the origin in the domain?](./origin-test.md)
+   On a disk, $f$ must be defined at $r=0$, killing $r^{-n}$ and $\log r$. On an [[annulus|annulus]] nothing is killed. [[origin-test|Is the origin in the domain?]]
 
 5. Fit the boundary data mode by mode.
 
-   Expand the boundary function(s) in Fourier series in $\theta$ and match coefficients: one equation per circle per mode. [The annulus system](./annulus.md)
+   Expand the boundary function(s) in Fourier series in $\theta$ and match coefficients: one equation per circle per mode. [[annulus|The annulus system]]
 
-**Came from:** [Laplace & Poisson](./laplace.md)
+**Came from:** [[laplace|Laplace & Poisson]]
 
-**Doors from here:** [Disk or annulus: what the singular modes mean](./origin-test.md) · [Rectangles](./sep-rect.md)
+**Doors from here:** [[origin-test|Disk or annulus: what the singular modes mean]] · [[sep-rect|Rectangles]]
 
-**Tunnels:** [In two dimensions: the real part of a holomorphic function](./complex.md) (The polar basis is Re(x+iy)^n.) · [Poisson’s equation: adding sources](./poisson-eq.md) (A source excites single modes.)
+**Tunnels:** [[complex|In two dimensions: the real part of a holomorphic function]] (The polar basis is Re(x+iy)^n.) · [[poisson-eq|Poisson’s equation: adding sources]] (A source excites single modes.)

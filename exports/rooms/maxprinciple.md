@@ -6,9 +6,9 @@
 
 > Then nothing can stick out. Why a harmonic function has no peaks.
 
-A [harmonic function](./harmonic.md) has no interior peaks or valleys: its largest and smallest values sit on the boundary. And in the strong form, if it ever attains its maximum at an interior point of a connected domain, it is constant — one interior peak forces the whole function flat.
+A [[harmonic|harmonic function]] has no interior peaks or valleys: its largest and smallest values sit on the boundary. And in the strong form, if it ever attains its maximum at an interior point of a connected domain, it is constant — one interior peak forces the whole function flat.
 
-Given the [mean-value property](./meanvalue.md) this is almost self-evident: a strict interior maximum would have to exceed the average of its own neighbours, which it equals. The rigidity is remarkable all the same. Compare a general surface, which can have as many bumps as it likes.
+Given the [[meanvalue|mean-value property]] this is almost self-evident: a strict interior maximum would have to exceed the average of its own neighbours, which it equals. The rigidity is remarkable all the same. Compare a general surface, which can have as many bumps as it likes.
 
 Consequences everywhere: temperatures in a steady state are extreme only at the walls, a soap film never bulges above its frame, and numerically, the solution can never leave the range of its boundary data — a free error check.
 
@@ -36,6 +36,6 @@ Consequences everywhere: temperatures in a steady state are extreme only at the 
 
    $u$ continuous on the compact $\overline D$ attains its max somewhere. Either it is on $\partial D$, or it is interior and $u$ is constant — in which case the boundary value is the same. Either way $\max_{\overline D}u=\max_{\partial D}u$.
 
-**Came from:** [The mean-value property](./meanvalue.md)
+**Came from:** [[meanvalue|The mean-value property]]
 
-**Doors from here:** [Why the boundary decides everything](./uniqueness.md)
+**Doors from here:** [[uniqueness|Why the boundary decides everything]]

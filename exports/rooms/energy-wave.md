@@ -8,11 +8,11 @@
 
 Kinetic energy plus stretching energy is constant in time, provided the ends are fixed or free so that no work is done at the boundary. Multiply the equation by $u_t$, integrate, and the whole thing assembles itself into $\frac{d}{dt}E=0$.
 
-Conservation is the sharpest contrast with the [heat equation](./heat-vs-wave.md), where the same computation gives a *decaying* energy. It also delivers [uniqueness](./uniqueness.md) in one line, and it is the reason good numerical schemes for waves are built to conserve a discrete energy — otherwise a simulated string slowly dies or explodes.
+Conservation is the sharpest contrast with the [[heat-vs-wave|heat equation]], where the same computation gives a *decaying* energy. It also delivers [[uniqueness|uniqueness]] in one line, and it is the reason good numerical schemes for waves are built to conserve a discrete energy — otherwise a simulated string slowly dies or explodes.
 
 **Precisely.** $E(t)=\frac12\int_0^L(u_t^2+c^2u_x^2)\,dx$, $E'(t)=c^2[u_tu_x]_0^L=0$ under Dirichlet or Neumann ends. Uniqueness: the difference of two solutions has $E\equiv0$.
 
-**Example.** In a [standing wave](./interval.md) the energy sloshes between kinetic and potential twice per period, while the sum stays put.
+**Example.** In a [[interval|standing wave]] the energy sloshes between kinetic and potential twice per period, while the sum stays put.
 
 **Derivation.** *(not seen on a past paper)*
 
@@ -34,6 +34,6 @@ Conservation is the sharpest contrast with the [heat equation](./heat-vs-wave.md
 
    For the difference of two solutions, $E(0)=0$ and $E\equiv0$, so $u_t\equiv0$ and $u_x\equiv0$; with zero initial data, $u\equiv0$.
 
-**Came from:** [A string with two ends: harmonics](./interval.md)
+**Came from:** [[interval|A string with two ends: harmonics]]
 
-**Tunnels:** [The energy argument](./energy-laplace.md) (The same integration by parts.) · [Why waves remember and heat forgets](./heat-vs-wave.md) (Conserved, not decaying.)
+**Tunnels:** [[energy-laplace|The energy argument]] (The same integration by parts.) · [[heat-vs-wave|Why waves remember and heat forgets]] (Conserved, not decaying.)

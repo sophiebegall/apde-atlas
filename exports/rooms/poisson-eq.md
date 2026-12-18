@@ -8,7 +8,7 @@
 
 $-\Delta u=f$ says: the field is in equilibrium *except* where $f$ puts something in. Since the equation is linear, the answer is a superposition of point-source fields — one copy of $\Gamma$ for every bit of source, weighted by $f$. That is literally what the convolution $\Gamma*f$ does.
 
-On a bounded domain with symmetry there is a cheaper route. Expand the source in the natural basis of the domain, and solve one ordinary differential equation per mode: a source can only excite the modes it actually contains. This is the same logic as a source term in the [heat equation](./heat-vs-wave.md) in Part I — the eigenbasis turns a PDE into a family of ODEs.
+On a bounded domain with symmetry there is a cheaper route. Expand the source in the natural basis of the domain, and solve one ordinary differential equation per mode: a source can only excite the modes it actually contains. This is the same logic as a source term in the [[heat-vs-wave|heat equation]] in Part I — the eigenbasis turns a PDE into a family of ODEs.
 
 **Precisely.** On a disk, write $f$ in the angular basis. For $f=4x=4r\cos\theta$ only the $n=1$ cosine mode is forced: with $u=\phi(r)\cos\theta$,
 
@@ -18,6 +18,6 @@ $$\phi''+\tfrac1r\phi'-\tfrac1{r^2}\phi=4r,$$
 
 **Example.** The tutoring session set this exercise up and stopped before finishing it (pp. 15–16).
 
-**Came from:** [The fundamental solution Γ](./fundamental.md)
+**Came from:** [[fundamental|The fundamental solution Γ]]
 
-**Tunnels:** [Separation of variables: what it really is](./sep-polar.md) (A source excites single modes.)
+**Tunnels:** [[sep-polar|Separation of variables: what it really is]] (A source excites single modes.)

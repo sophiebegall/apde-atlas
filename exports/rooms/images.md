@@ -10,9 +10,9 @@ For a flat wall the correction can be guessed: put an equal and opposite charge 
 
 It is a genuinely physical picture: this is why a charge held above a grounded metal plate is attracted to it, with exactly the force of its mirror twin. The same trick works for a sphere (with a weighted image at the inverse point) and, with repeated reflections, for wedges and strips.
 
-You will meet the identical idea in the wave chapter, where the mirror image is what makes an [echo](./reflection.md).
+You will meet the identical idea in the wave chapter, where the mirror image is what makes an [[reflection|echo]].
 
-**Precisely.** For $\mathbb R^n_+=\{x_n>0\}$ with $\tilde x=(x_1,\dots,x_{n-1},-x_n)$: $G(x,y)=\Gamma(y-x)-\Gamma(y-\tilde x)$, and on the boundary $\partial_\nu G(x,y)=-\frac{2x_n}{n\alpha(n)|x-y|^n}$, giving the half-space [Poisson kernel](./poisson-formula.md).
+**Precisely.** For $\mathbb R^n_+=\{x_n>0\}$ with $\tilde x=(x_1,\dots,x_{n-1},-x_n)$: $G(x,y)=\Gamma(y-x)-\Gamma(y-\tilde x)$, and on the boundary $\partial_\nu G(x,y)=-\frac{2x_n}{n\alpha(n)|x-y|^n}$, giving the half-space [[poisson-formula|Poisson kernel]].
 
 **Example.** For the half-plane $\{x<0\}\subset\mathbb R^2$, reflect in the line $x=0$: $G=-\frac{1}{2\pi}\log\frac{|(x,y)-(x_0,y_0)|}{|(x,y)-(-x_0,y_0)|}$.
 
@@ -26,16 +26,16 @@ You will meet the identical idea in the wave chapter, where the mirror image is 
 
 2. Take $\phi^x(y)=\Gamma(y-\tilde x)$ and check both requirements.
 
-   On the boundary $|y-\tilde x|=|y-x|$, so $\phi^x=\Gamma(\cdot-x)$ there; and $\tilde x\notin\Omega$, so $\phi^x$ is [harmonic](./harmonic.md) in $\Omega$.
+   On the boundary $|y-\tilde x|=|y-x|$, so $\phi^x=\Gamma(\cdot-x)$ there; and $\tilde x\notin\Omega$, so $\phi^x$ is [[harmonic|harmonic]] in $\Omega$.
 
 3. Hence $G(x,y)=\Gamma(y-x)-\Gamma(y-\tilde x)$.
 
-   In two dimensions, $G=-\frac{1}{2\pi}\log\dfrac{|y-x|}{|y-\tilde x|}$, which vanishes precisely where the two distances agree. [Green's function and the representation formula](./green.md)
+   In two dimensions, $G=-\frac{1}{2\pi}\log\dfrac{|y-x|}{|y-\tilde x|}$, which vanishes precisely where the two distances agree. [[green|Green's function and the representation formula]]
 
 4. Differentiate for the boundary term.
 
    On $\partial\mathbb R^n_+$, $\partial_\nu G(x,y)=-\dfrac{2x_n}{n\alpha(n)|x-y|^n}$, giving the Poisson-kernel representation $u(x)=\frac{2x_n}{n\alpha(n)}\int_{\partial\mathbb R^n_+}\frac{g(y)}{|x-y|^n}\,dS(y)$.
 
-**Came from:** [Green’s function: the boundary as a mirror](./green.md)
+**Came from:** [[green|Green’s function: the boundary as a mirror]]
 
-**Tunnels:** [Walls, echoes and images](./reflection.md) (The mirror that makes an echo.)
+**Tunnels:** [[reflection|Walls, echoes and images]] (The mirror that makes an echo.)

@@ -12,4 +12,4 @@ Slicing the other way — a vertical line — is what a fixed observer hears ove
 
 **Example.** For small $t$ the separated steps may still overlap; for large $t$ they are clearly apart. Say which regime you are drawing.
 
-**Came from:** [Reading the answer off the picture](./regions.md)
+**Came from:** [[regions|Reading the answer off the picture]]
