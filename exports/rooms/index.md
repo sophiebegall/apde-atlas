@@ -1,0 +1,45 @@
+<!-- the rabbit hole, 41 rooms, 2026-12-18 -->
+
+# Rabbit hole
+
+- [Equilibrium and propagation](./root.md) — Two equations. One describes a world that has stopped changing; the other describes how a disturbance travels. Almost everything else follows from that difference.
+  - [Laplace & Poisson](./laplace.md) — What does a world in equilibrium look like?
+    - [Harmonic functions](./harmonic.md) — Soap films, steady temperatures, electric potentials — all the same equation. What are these functions?
+      - [The mean-value property](./meanvalue.md) — One property turns out to be the whole story: every value is the average of its neighbours.
+        - [The maximum principle](./maxprinciple.md) — Then nothing can stick out. Why a harmonic function has no peaks.
+          - [Why the boundary decides everything](./uniqueness.md) — And why the edge of the room determines everything inside it.
+            - [The energy argument](./energy-laplace.md) — A completely different proof of the same thing — by energy.
+              - [Dirichlet’s principle, and Riemann’s gap](./dirichlet-principle.md) — Minimise that energy and you get the solution. Riemann thought this was obvious. It wasn’t.
+        - [Harmonic = a fair game](./random-walk.md) — A random walker, wandering until it hits a wall. Its expected payoff is harmonic.
+        - [Smoothness and Liouville](./smoothness.md) — Two derivatives were assumed. Infinitely many come out. And on all of space, nothing but constants.
+      - [In two dimensions: the real part of a holomorphic function](./complex.md) — In the plane, this is complex analysis wearing a different hat.
+      - [Where the equation comes from](./where-from.md) — Who first wrote it down, and why it keeps reappearing.
+    - [Radially symmetric harmonic functions](./radial.md) — Start with the simplest case: what if it only depends on the distance?
+      - [The fundamental solution Γ](./fundamental.md) — The field of a single point source. Everything else is built from copies of it.
+        - [Poisson’s equation: adding sources](./poisson-eq.md) — Now add sources everywhere: Δu = f.
+        - [Green’s function: the boundary as a mirror](./green.md) — A point source in a room with walls. Green worked this out in a mill in Nottingham.
+          - [The method of images](./images.md) — For a flat wall you can guess the answer: put a mirror charge behind it.
+    - [Separation of variables: what it really is](./sep-polar.md) — How do you actually find a solution? Let the shape of the domain choose the basis.
+      - [Disk or annulus: what the singular modes mean](./origin-test.md) — A disk and an annulus look similar and behave differently. One question separates them.
+        - [The annulus](./annulus.md) — With a hole in the middle, a logarithm survives. What is it doing there?
+          - [Back to x and y](./back-to-cartesian.md) — Translate the answer back to x and y — and see what the basis really was.
+        - [Poisson’s formula, and harmonic measure](./poisson-formula.md) — On a disk the infinite series collapses into one integral.
+      - [Rectangles](./sep-rect.md) — In a box: oscillation across, growth along. Why detail on the wall fades so fast.
+        - [Which sides choose the basis](./basis-choice.md) — Sines or cosines? The boundary decides, not the equation.
+  - [The wave equation](./wave.md) — Now let something move. How does a disturbance travel?
+    - [The vibrating string argument](./string-story.md) — An argument about a plucked string that ran for a century and built modern analysis.
+      - [Why waves remember and heat forgets](./heat-vs-wave.md) — One extra time derivative. Why waves remember and heat forgets.
+    - [Two signals, left and right](./factorisation.md) — The whole chapter is one line of algebra: the operator factors.
+      - [d’Alembert’s formula](./dalembert.md) — Half the shape runs left, half runs right. One of the few PDEs with a complete formula.
+        - [Finite speed: dependence and influence](./domain-dependence.md) — Nothing reaches you faster than c. Causality, built into the equation.
+          - [Reading the answer off the picture](./regions.md) — With a jump in the data, the picture is the answer.
+            - [The picture at one fixed time](./profile.md) — And what does the string look like at one fixed instant?
+          - [Huygens’ principle: 3D is special](./huygens.md) — Why sound stops when it stops — and ripples on a pond don’t.
+        - [The parallelogram law](./parallelogram.md) — Four points on characteristics, one identity, no computation.
+        - [Driving the wave: Duhamel](./forced.md) — Keep pushing: a source term, handled as a stream of tiny kicks.
+    - [Walls, echoes and images](./reflection.md) — Put a wall in the way. Why a pulse comes back upside down.
+      - [A wall that moves](./lift.md) — And if the wall itself is moving?
+      - [The quarter plane, region by region](./quarter-plane.md) — The echo, drawn: characteristics and their mirror images.
+    - [A string with two ends: harmonics](./interval.md) — Two walls: only certain wavelengths fit. This is where music comes from.
+      - [Free ends and the drifting mean](./neumann-wave.md) — Let the ends go free and the whole string drifts. Where does that come from?
+      - [Conserved energy](./energy-wave.md) — Nothing decays. The energy just sloshes.

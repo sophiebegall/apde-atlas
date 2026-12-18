@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 // Export rabbit-hole rooms from an atlas to Markdown.
 //
+//   node tools/hole-to-md.mjs --all exports/rooms   EVERY room, one file each
 //   node tools/hole-to-md.mjs --one radial    ONE room, linked to its neighbours
 //   node tools/hole-to-md.mjs                 whole tree  -> stdout
 //   node tools/hole-to-md.mjs laplace         that branch -> stdout
 //
-// With --one, every cross-reference becomes a link to ./<room-id>.md, so one file
-// per room is the unit. Change LINK below if your notes use another link syntax.
+// With --one and --all, every cross-reference becomes a link to ./<room-id>.md, so
+// one file per room is the unit. Change LINK below for another link syntax.
 //
 // Run it from inside an atlas folder (the one with data.js / hole-data.js).
 // Nothing in the atlas is touched; this only reads the data files.
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 import vm from 'node:vm';
 
 const files = ['data.js', 'hole-data.js', 'proof-data.js'];
@@ -34,8 +36,11 @@ for (const t of hd.tree) {
 H.forEach(n => { if (n.parent && H.has(n.parent)) H.get(n.parent).children.push(n.id); });
 
 const argv = process.argv.slice(2);
-const ONE = argv.includes('--one');
-const root = argv.filter(a => !a.startsWith('--'))[0] || 'root';
+const ALL = argv.includes('--all');
+const ONE = ALL || argv.includes('--one');     // --all is --one, once per room
+const positional = argv.filter(a => !a.startsWith('--'));
+const root = ALL ? 'root' : (positional[0] || 'root');
+const outDir = ALL ? (positional[0] || 'exports/rooms') : null;
 // How a link to another room is written. Wiki-style would be: (id, text) => `[[${id}|${text}]]`
 const LINK = (id, text) => `[${text}](./${id}.md)`;
 if (!H.has(root)) { console.error(`no room "${root}". rooms: ${[...H.keys()].join(', ')}`); process.exit(1); }
@@ -66,7 +71,7 @@ function md(html) {
 }
 
 // ---------- emit ----------
-const out = [];
+let out = [];
 const typeLabel = n => n.type === 'topic' ? (n.children.length ? 'Topic' : 'Overview') : n.type[0].toUpperCase() + n.type.slice(1);
 const bq = t => t.split('\n').map(l => '> ' + l).join('\n');
 
@@ -135,7 +140,26 @@ function room(id, depth) {
   if (!ONE) doors.forEach(c => room(c, depth + 1));
 }
 
-const r = H.get(root);
-out.push(`<!-- exported from the atlas: room "${root}"${ONE ? ' (single room)' : ''}, ${new Date().toISOString().slice(0, 10)} -->`);
-room(root, 0);
-process.stdout.write(out.join('\n\n') + '\n');
+const today = new Date().toISOString().slice(0, 10);
+const render = id => {
+  out = [`<!-- exported from the atlas: room "${id}"${ONE ? ' (single room)' : ''}, ${today} -->`];
+  room(id, 0);
+  return out.join('\n\n') + '\n';
+};
+
+if (ALL) {
+  mkdirSync(outDir, { recursive: true });
+  const ids = [...H.keys()];
+  for (const id of ids) writeFileSync(join(outDir, `${id}.md`), render(id));
+  // An index, so the set has a way in.
+  const line = id => {
+    const n = H.get(id), d = (function depth(x) { let k = 0, m = H.get(x); while (m?.parent) { k++; m = H.get(m.parent); } return k; })(id);
+    return `${'  '.repeat(d)}- ${LINK(id, n.title)} — ${n.hook}`;
+  };
+  const walk = id => [line(id), ...H.get(id).children.flatMap(walk)];
+  writeFileSync(join(outDir, 'index.md'),
+    `<!-- the rabbit hole, ${ids.length} rooms, ${today} -->\n\n# Rabbit hole\n\n${walk(root).join('\n')}\n`);
+  console.error(`${ids.length} rooms + index.md -> ${outDir}/`);
+} else {
+  process.stdout.write(render(root));
+}

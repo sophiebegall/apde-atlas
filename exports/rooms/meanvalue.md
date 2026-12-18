@@ -1,4 +1,4 @@
-<!-- exported from the atlas: room "meanvalue" (single room), 2026-12-02 -->
+<!-- exported from the atlas: room "meanvalue" (single room), 2026-12-18 -->
 
 # The mean-value property
 
